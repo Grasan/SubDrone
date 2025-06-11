@@ -1,0 +1,29 @@
+.ControlButton {
+    align-self: center;
+    flex-direction: column;
+    position: relative;
+    align-content: flex-start;
+    background-color: rgb(197, 197, 197);
+}
+
+.ControlButton:hover {
+    background-color: rgb(255, 0, 0);
+}
+
+.MissionTitleSelectLabel:active {
+    font-size: 18px;
+    -unity-text-outline-color: rgb(61, 63, 144);
+}
+
+.MissionTitleSelectLabel:hover {
+    font-size: 20px;
+    color: rgb(43, 87, 41);
+}
+
+.MissionTitleSelectLabel {
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&guid=4a5c8b290963d884ea303742cef74c3e&type=3#NotInter-Regular");
+    background-color: rgba(132, 132, 132, 0);
+    color: rgb(17, 17, 17);
+}
