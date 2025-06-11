@@ -1,19 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace SubDrone {
+namespace Core {
     public class DroneController : MonoBehaviour {
         #region Stats
         [Header("Stats")]
         [Tooltip("It's health... basicaly health.")]
-        [SerializeField] private float droneIntegrity = 1;
-        [Tooltip("The points the player earn from cololecting treasure, aswell as collecting mission related items.")]
-        [SerializeField] private int points = 0;
+        [SerializeField] private float droneIntegrity = 1.0f;
         #endregion
         #region Movement Parameters
         [Header("Speed Parameters")]
         [SerializeField] private float thrustAcceleration;
-        [SerializeField] private float ThrustDeceleration;
+        [SerializeField] private float thrustDeceleration;
         [SerializeField] private float maxForwardSpeed;
         [SerializeField] private float maxElevationSpeed;
         [Header("Rotation Parameters")]
@@ -24,125 +22,131 @@ namespace SubDrone {
         [SerializeField] private bool inverted = true;
         [Space]
         #endregion
-        #region Constants
-        [Header("Constants")]
-        [Tooltip("For calculating the dammage on collisions: (CurrentSpeed / MaxSpeed) * Constant")]
-        [SerializeField] private float collisionConstant = 0.25f;
-        #endregion
-        #region Current Speeds
-        [Space]
-        [Header("Current Speeds")]
-        [SerializeField] private Vector3 currentVelocity;
-        [SerializeField] private Vector3 currentAngularRotation;
-        #endregion
-        #region Axis
-        [Space]
-        [Header("Axis values")]
-        [SerializeField] private float forwardAxis;
-        [SerializeField] private float elevationAxis;
-        [SerializeField] private Vector2 rotationAxis;
-        [SerializeField] private float rollAxis;
-        #endregion
-        #region Components
+        
+        // Constants
+        private float COLLISION_MULTIPLIER = 0.25f;
+        
+        // Current speeds
+        private Vector3 _currentVelocity;
+        private Vector3 _currentAngularRotation;
+        
+        // Axis
+        private float _forwardAxis;
+        private float _elevationAxis;
+        private Vector2 _rotationAxis;
+        private float _rollAxis;
+        
+        // Components
         private BoxCollider _col;
         private Rigidbody _rb;
-        #endregion
 
         private void Awake() {
             //Component Setup
-            try {
-                _col = GetComponent<BoxCollider>();
-            } catch {
+            _col = GetComponent<BoxCollider>();
+            if (_col == null) 
                 Debug.LogError("Could not find the player's BoxCollider Component!");
-            }
-            try {
-                _rb = GetComponent<Rigidbody>();
-            } catch {
+            
+            _rb = GetComponent<Rigidbody>();
+            if (_rb == null)
                 Debug.LogError("Could not find the player's RigidBody Component!");
-            }
+            
+            LoadPlayerControlValues();
 
             // Velocity Reset
-            currentVelocity = Vector3.zero;
-            currentAngularRotation = Vector3.zero;
+            _currentVelocity = Vector3.zero;
+            _currentAngularRotation = Vector3.zero;
         }
 
-        void FixedUpdate() {
+        private void FixedUpdate() {
             Move();
             Rotate();
         }
 
-        #region Movement
+        #region Axis Input
         public void AccelerateForward(InputAction.CallbackContext ctx) {
-            forwardAxis = ctx.ReadValue<float>();
+            _forwardAxis = ctx.ReadValue<float>();
         }
         public void AccelerateElevation(InputAction.CallbackContext ctx) {
-            elevationAxis = ctx.ReadValue<float>();
+            _elevationAxis = ctx.ReadValue<float>();
         }
         public void Rotation(InputAction.CallbackContext ctx) {
             Vector2 input = ctx.ReadValue<Vector2>();
-            rotationAxis = inverted ? new Vector2(input.x, -input.y) : input;
-
+            _rotationAxis = inverted ? new Vector2(input.x, -input.y) : input;
         }
+        #endregion
+        
+        #region Movement
         public void Roll(InputAction.CallbackContext ctx) {
-            rollAxis = ctx.ReadValue<float>();
+            _rollAxis = ctx.ReadValue<float>();
         }
+        private void Move() { 
+            var targetSpeed = new Vector3(0, _elevationAxis * maxElevationSpeed, _forwardAxis * maxForwardSpeed);
+            
+            _currentVelocity = Vector3.MoveTowards(
+                _currentVelocity,
+                targetSpeed.magnitude > 0.1f 
+                    ? targetSpeed 
+                    : Vector3.zero,
+                (targetSpeed.magnitude > 0.1f 
+                    ? rotationAcceleration 
+                    : rotationDeceleration) * Time.fixedDeltaTime
+            );
 
-        private void Move() {
-            Vector3 targetSpeed = new Vector3(0, elevationAxis * maxElevationSpeed, forwardAxis * maxForwardSpeed);
+            var movement = transform.TransformDirection(_currentVelocity) * Time.fixedDeltaTime;
 
-            if (targetSpeed.magnitude > 0.1f)
-                currentVelocity = Vector3.MoveTowards(currentVelocity, targetSpeed, thrustAcceleration * Time.fixedDeltaTime);
-            else
-                currentVelocity = Vector3.MoveTowards(currentVelocity, Vector3.zero, ThrustDeceleration * Time.fixedDeltaTime);
-
-            Vector3 movement = transform.TransformDirection(currentVelocity) * Time.fixedDeltaTime;
-
-            if(Physics.Raycast(_rb.position, movement.normalized, out RaycastHit hit, movement.magnitude)) {
-                Debug.Log("Collision detected with: " + hit.collider.name);
-                currentVelocity = Vector3.zero;
+            if (Physics.Raycast(_rb.position, movement.normalized, out RaycastHit hit, movement.magnitude)) {
+                var collisionDamage = COLLISION_MULTIPLIER * CalcCollisionDamage();
+                Debug.Log($"Collision detected with: {hit.collider.name}");
+                TakeDamage(collisionDamage);
+                Debug.Log($"damage: {collisionDamage}");
+                _currentVelocity = Vector3.zero;
             } else {
                 // Applying movement.
                 _rb.MovePosition(_rb.position + movement);
             }
         }
         private void Rotate() {
-            Vector3 targetAngularVelocity = new(
-                -rotationAxis.y * maxRotationSpeed,
-                rotationAxis.x * maxRotationSpeed,
-                rollAxis * maxRotationSpeed
+            var targetAngularVelocity = new Vector3(
+                -_rotationAxis.y * maxRotationSpeed,
+                _rotationAxis.x * maxRotationSpeed,
+                _rollAxis * maxRotationSpeed
             );
 
-            if (new Vector3(rotationAxis.y, rotationAxis.x, rollAxis).magnitude > 0.1f)
-                currentAngularRotation = Vector3.MoveTowards(currentAngularRotation, targetAngularVelocity, rotationAcceleration * Time.fixedDeltaTime);
-            else
-                currentAngularRotation = Vector3.MoveTowards(currentAngularRotation, Vector3.zero, rotationDeceleration * Time.fixedDeltaTime);
-
+            _currentAngularRotation = Vector3.MoveTowards(
+                _currentAngularRotation,
+                (new Vector3(_rotationAxis.y, _rotationAxis.x, _rollAxis).magnitude > 0.1f
+                    ? targetAngularVelocity
+                    : Vector3.zero),
+                (new Vector3(_rotationAxis.y, _rotationAxis.x, _rollAxis).magnitude > 0.1f
+                    ? rotationAcceleration
+                    : rotationDeceleration) * Time.fixedDeltaTime
+            );
+            
             // Applying rotation.
-            Quaternion deltaRotation = Quaternion.Euler(currentAngularRotation * Time.fixedDeltaTime);
+            var deltaRotation = Quaternion.Euler(_currentAngularRotation * Time.fixedDeltaTime);
             _rb.MoveRotation(_rb.rotation * deltaRotation);
         }
         #endregion
 
-        #region Health Related
-        /*public void TakeDammage(float dammage) {
-            droneIntegrity -= dammage;
-            checkIntegrity();
+        #region Health Related  //ToDo: create functionality that dammages the dorne depending on speed.
+        public void TakeDamage(float damage) {
+            droneIntegrity -= damage;
+            CheckIntegrity();
         }
-        private float CalcCollisionDammage() {
-            float speedPercentage = currentForwardSpeed / maxThrustSpeed;
+        private float CalcCollisionDamage() {
+            var speedPercentage = _currentVelocity.z / maxForwardSpeed;
 
-            return speedPercentage * collisionConstant;
+            return speedPercentage * COLLISION_MULTIPLIER;
         }
-        private void checkIntegrity() {
+        private void CheckIntegrity() {
             if (droneIntegrity <= 0) {
-                OnDisable();
+                Debug.Log("Drone is destroyed!");
             }
-        }*/
+        }
         #endregion
 
-        public void earnPoints(int value) {
-            points += value;
+        private void LoadPlayerControlValues() {
+            inverted = bool.Parse(PlayerPrefs.GetString("DroneInverted", "true"));
         }
-
     }
 }

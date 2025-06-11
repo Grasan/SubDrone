@@ -1,11 +1,10 @@
 using UnityEngine;
 
-namespace SubDrone.Core {
+namespace Core {
     public abstract class Interactable : MonoBehaviour {
         protected SphereCollider _trigger;
         protected Player _player;
 
-        private const string PLAYER_TAG = "Player";
 
         private void Start() {
             _trigger = GetComponent<SphereCollider>();
@@ -15,7 +14,7 @@ namespace SubDrone.Core {
         }
 
         private void OnTriggerEnter(Collider other) {
-            if (!other.CompareTag(PLAYER_TAG))
+            if (!other.CompareTag(GameGlobals.PLAYER_TAG))
                 return;
 
             _player = other.GetComponent<Player>();
@@ -23,7 +22,7 @@ namespace SubDrone.Core {
         }
 
         private void OnTriggerExit(Collider other) {
-            if (!other.CompareTag(PLAYER_TAG))
+            if (!other.CompareTag(GameGlobals.PLAYER_TAG))
                 return;
 
             _player.SetInteractable(null);

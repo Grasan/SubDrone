@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SubDrone.Interactables { 
+namespace Treasure { 
     public class BaseTreasureScriptableObject : ScriptableObject {
         public string treasureName;
         public int points;

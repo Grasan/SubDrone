@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SubDrone.Interactables {
+namespace Treasure {
     [ExecuteInEditMode]
     public abstract class Treasure<T> : TreasureBase where T : BaseTreasureScriptableObject {
         [ExecuteInEditMode]

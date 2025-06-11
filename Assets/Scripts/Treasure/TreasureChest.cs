@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SubDrone.Interactables {
+namespace Treasure {
     [ExecuteInEditMode]
     public class TreasureChest : Treasure<TreasureChestScriptableObject> {
         private bool _isOpen;

@@ -2,34 +2,28 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace SubDrone {
+namespace Core {
     public class Player : MonoBehaviour {
-        private DroneController _droneController;
         private Interactable _interactable;
-
-        private void Start() {
-            try {
-                _droneController = GetComponent<DroneController>();
-            } catch {
-                Debug.Log("DroneController script not found. Might be controlling FPS-Character" +
-                    "\nIf not, Error has occured!");
-                throw;
-            }
-        }
-
+        private int _points = 0;        
+        public Canvas HUD;
+        public AudioClip interactionError;
+        
         public void SetInteractable(Interactable interactable) {
-            this._interactable = interactable;
+            _interactable = interactable;
         }
+
         public void Interact(InputAction.CallbackContext ctx) {
             if (ctx.phase != InputActionPhase.Performed)
                 return;
 
-            if (_interactable == null) {
+            if (_interactable != null) _interactable.Interact();
+            else {
                 Debug.Log("Nothing to interact with.");
-                return;
-            } else
-                _interactable.Interact();
+                // Play error sound effect
+            }
         }
+
         public void Pause(InputAction.CallbackContext ctx) {
             if (ctx.phase != InputActionPhase.Performed)
                 return;
@@ -40,11 +34,17 @@ namespace SubDrone {
             if (ctx.phase != InputActionPhase.Performed)
                 return;
 
-            Application.Quit();
             EditorApplication.ExitPlaymode();
         }
+
+        #region Points
         public void EarnPoints(int points) {
-            _droneController.earnPoints(points);
+            _points += points;
         }
+        public void SpendPoints(int points) {
+            _points -= points;
+        }
+        #endregion
+        
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SubDrone.Interactables {
+namespace Treasure {
     public class TreasurePiece : Treasure<TreasurePieceScriptableObject> {
         
         public override void Interact() {

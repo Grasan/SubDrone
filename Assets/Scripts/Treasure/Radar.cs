@@ -1,8 +1,7 @@
 using System.Collections.Generic;
-using SubDrone.Interactables;
 using UnityEngine;
 
-namespace SubDrone.Core {
+namespace Treasure {
     public class Radar : MonoBehaviour {
 
         [Header("Radar settings")]
@@ -23,10 +22,9 @@ namespace SubDrone.Core {
 
         private void Update() {
             _scanTimer -= Time.deltaTime;
-            if (_scanTimer <= 0) {
-                PingRadar();
-                _scanTimer = scanInterval;
-            }
+            if (!(_scanTimer <= 0)) return;
+            PingRadar();
+            _scanTimer = scanInterval;
         }
 
         private void OnTriggerEnter(Collider other) {
@@ -46,8 +44,7 @@ namespace SubDrone.Core {
 
             var radarPings = new List<TreasurePing>();
 
-            foreach (var treasure in _nearbyTreasure)
-            {
+            foreach (var treasure in _nearbyTreasure) {
                 if (!(Vector3.Distance(transform.position, treasure.transform.position) <= radarRadius)) continue;
                 
                 var isVisible = CheckVisibility(treasure);

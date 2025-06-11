@@ -1,6 +1,6 @@
-using SubDrone.Core;
+using Core;
 
-namespace SubDrone.Interactables {
+namespace Treasure {
     public abstract class TreasureBase : Interactable {
         public abstract int GetPoints();
     }
