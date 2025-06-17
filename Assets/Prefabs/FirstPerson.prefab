@@ -287,10 +287,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5926623780411384731}
+  - component: {fileID: 9161957288775114463}
   - component: {fileID: 8573812943885595333}
   - component: {fileID: 7252048323453175282}
   - component: {fileID: 7018739011654689602}
-  - component: {fileID: 9161957288775114463}
   m_Layer: 0
   m_Name: FirstPerson
   m_TagString: Player
@@ -316,6 +316,20 @@ Transform:
   - {fileID: 194544793274855040}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9161957288775114463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9110371560961170283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15ea772472e095f4b87c9fef6224b147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactionError: {fileID: 0}
+  HUD: {fileID: 0}
 --- !u!114 &8573812943885595333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,13 +429,13 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Interact[/Keyboard/e,/XInputControllerWindows/buttonWest]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 9161957288775114463}
+        m_TargetAssemblyTypeName: Core.Player, Core
+        m_MethodName: Pause
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -449,9 +463,37 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: b11cbe75-ae97-4b2f-900f-54527afbf89d
     m_ActionName: Menu/New action
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 71aa3cc5-3b0d-4b2d-9e71-4bb8afda5180
+    m_ActionName: 'Drone/Thrust[/XInputControllerWindows/rightTrigger,/XInputControllerWindows/leftTrigger,/Keyboard/w,/Keyboard/s]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 79619d97-f1c9-463f-8b6f-4de0b4ea4fb3
+    m_ActionName: 'Drone/Elevation[/XInputControllerWindows/buttonSouth,/XInputControllerWindows/buttonEast,/Keyboard/space,/Keyboard/leftCtrl]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3b75d98e-2e95-4928-8bb1-916f52cabeb0
+    m_ActionName: 'Drone/Rotation[/XInputControllerWindows/leftStick,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow,/Keyboard/i,/Keyboard/k,/Keyboard/j,/Keyboard/l]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a5cba202-a752-444b-9046-c4364e5a3b7d
+    m_ActionName: 'Drone/Roll[/XInputControllerWindows/rightShoulder,/XInputControllerWindows/leftShoulder,/Keyboard/e,/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1e9da42b-a5a4-495f-a0eb-6ca4de10a200
+    m_ActionName: 'Drone/Interaction[/XInputControllerWindows/buttonWest,/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 141df8cf-f268-4396-b88b-36baa2d8fe0b
+    m_ActionName: Menu/Cancel
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ecdb2423-c5d1-40af-be9a-0b3ca0487141
+    m_ActionName: Menu/Navigation
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
+  m_DefaultActionMap: FPS
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 4596398913570831915}
 --- !u!143 &7018739011654689602
@@ -479,16 +521,3 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &9161957288775114463
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9110371560961170283}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15ea772472e095f4b87c9fef6224b147, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  HUD: {fileID: 0}

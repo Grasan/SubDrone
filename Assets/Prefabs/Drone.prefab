@@ -144,22 +144,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   droneIntegrity: 1
-  points: 0
   thrustAcceleration: 40
-  ThrustDeceleration: 20
+  thrustDeceleration: 0
   maxForwardSpeed: 20
   maxElevationSpeed: 25
   rotationAcceleration: 50
   rotationDeceleration: 40
   maxRotationSpeed: 35
   inverted: 1
-  collisionConstant: 0.25
-  currentVelocity: {x: 0, y: 0, z: 0}
-  currentAngularRotation: {x: 0, y: 0, z: 0}
-  forwardAxis: 0
-  elevationAxis: 0
-  rotationAxis: {x: 0, y: -0}
-  rollAxis: 0
 --- !u!114 &6815640499638943991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,6 +164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15ea772472e095f4b87c9fef6224b147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactionError: {fileID: 0}
+  HUD: {fileID: 0}
 --- !u!114 &4581804126991152221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 082c428b52f699d40884f823621ed5c8, type: 3}
+  m_Actions: {fileID: -944628639613478452, guid: 5de9852c1bcb1d04189054f50779c4e0, type: 3}
   m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -200,7 +194,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 158775705706744173}
-        m_TargetAssemblyTypeName: Drone, Assembly-CSharp
+        m_TargetAssemblyTypeName: Core.DroneController, Core
         m_MethodName: AccelerateForward
         m_Mode: 0
         m_Arguments:
@@ -211,12 +205,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: de1ade7a-b838-40c9-90bb-9ff2158e34c0
-    m_ActionName: 'Gameplay/Thrust[/XInputControllerWindows/rightTrigger,/XInputControllerWindows/leftTrigger,/Keyboard/w,/Keyboard/s]'
+    m_ActionId: 71aa3cc5-3b0d-4b2d-9e71-4bb8afda5180
+    m_ActionName: 'Drone/Thrust[/XInputControllerWindows/rightTrigger,/XInputControllerWindows/leftTrigger,/Keyboard/w,/Keyboard/s]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 158775705706744173}
-        m_TargetAssemblyTypeName: Drone, Assembly-CSharp
+        m_TargetAssemblyTypeName: Core.DroneController, Core
         m_MethodName: AccelerateElevation
         m_Mode: 0
         m_Arguments:
@@ -227,12 +221,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 16c7c244-aee4-45e2-9731-b23a33d21f97
-    m_ActionName: 'Gameplay/Elevation[/XInputControllerWindows/buttonSouth,/XInputControllerWindows/buttonEast,/Keyboard/space,/Keyboard/leftCtrl]'
+    m_ActionId: 79619d97-f1c9-463f-8b6f-4de0b4ea4fb3
+    m_ActionName: 'Drone/Elevation[/XInputControllerWindows/buttonSouth,/XInputControllerWindows/buttonEast,/Keyboard/space,/Keyboard/leftCtrl]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 158775705706744173}
-        m_TargetAssemblyTypeName: Drone, Assembly-CSharp
+        m_TargetAssemblyTypeName: Core.DroneController, Core
         m_MethodName: Rotation
         m_Mode: 0
         m_Arguments:
@@ -243,12 +237,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 192c191b-c709-42c6-acf7-8d062b325f2d
-    m_ActionName: 'Gameplay/Rotation[/XInputControllerWindows/leftStick,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
+    m_ActionId: 3b75d98e-2e95-4928-8bb1-916f52cabeb0
+    m_ActionName: 'Drone/Rotation[/XInputControllerWindows/leftStick,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow,/Keyboard/i,/Keyboard/k,/Keyboard/j,/Keyboard/l]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 158775705706744173}
-        m_TargetAssemblyTypeName: Drone, Assembly-CSharp
+        m_TargetAssemblyTypeName: Core.DroneController, Core
         m_MethodName: Roll
         m_Mode: 0
         m_Arguments:
@@ -259,12 +253,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: dbf0a566-7ea8-40f9-b107-289d1d5725ac
-    m_ActionName: 'Gameplay/Roll[/XInputControllerWindows/rightShoulder,/XInputControllerWindows/leftShoulder,/Keyboard/e,/Keyboard/q]'
+    m_ActionId: a5cba202-a752-444b-9046-c4364e5a3b7d
+    m_ActionName: 'Drone/Roll[/XInputControllerWindows/rightShoulder,/XInputControllerWindows/leftShoulder,/Keyboard/e,/Keyboard/q]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 158775705706744173}
-        m_TargetAssemblyTypeName: Drone, Assembly-CSharp
+      - m_Target: {fileID: 6815640499638943991}
+        m_TargetAssemblyTypeName: Core.Player, Core
         m_MethodName: Interact
         m_Mode: 0
         m_Arguments:
@@ -275,11 +269,43 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: c8ee2d03-5d68-47c0-9aab-10fcfe955b5c
-    m_ActionName: 'Gameplay/Interaction[/XInputControllerWindows/buttonWest,/Keyboard/f]'
+    m_ActionId: 1e9da42b-a5a4-495f-a0eb-6ca4de10a200
+    m_ActionName: 'Drone/Interaction[/XInputControllerWindows/buttonWest,/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: d65be733-16ff-48c4-8630-c3e574eef93b
+    m_ActionName: 'FPS/Move[/XInputControllerWindows/leftStick,/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 2555f359-ad51-4120-b215-8a9e8c2bf470
+    m_ActionName: 'FPS/Look[/XInputControllerWindows/rightStick,/Mouse/delta]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 16433733-45ba-454d-98fd-f5ef87289238
+    m_ActionName: 'FPS/Interact[/Keyboard/e,/XInputControllerWindows/buttonWest]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 538fef84-77d9-4ebc-bdf2-7d30a1cc7c2b
+    m_ActionName: 'FPS/Pause[/XInputControllerWindows/start,/Keyboard/p]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 67f5b8ce-a04d-4a47-972d-56d88958b6e4
+    m_ActionName: 'FPS/Stop[/XInputControllerWindows/select,/Keyboard/o]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b11cbe75-ae97-4b2f-900f-54527afbf89d
+    m_ActionName: Menu/Submit
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 141df8cf-f268-4396-b88b-36baa2d8fe0b
+    m_ActionName: Menu/Cancel
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ecdb2423-c5d1-40af-be9a-0b3ca0487141
+    m_ActionName: Menu/Navigation
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
+  m_DefaultActionMap: Drone
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 158775705032116168}
 --- !u!33 &158775705706744172
