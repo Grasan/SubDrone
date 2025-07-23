@@ -33,19 +33,14 @@ namespace Core {
         #endregion
 
         #region Components
-        private PlayerInput _playerInput;
-        private string _currentControlSchema;
         private CharacterController _characterController;
         public Transform groundCheck;
         public LayerMask groundMask;
         private Camera _mainCamera;
+        private Player _player;
         #endregion
 
         private void Awake() {
-            _playerInput = GetComponent<PlayerInput>();
-            if (_playerInput == null)
-                Debug.LogError("No PlayerInput component found");
-            
             _characterController = GetComponent<CharacterController>();
             if (_characterController == null)
                 Debug.LogError("No CharacterController component found");
@@ -53,6 +48,10 @@ namespace Core {
             _mainCamera = GetComponentInChildren<Camera>();
             if (_mainCamera == null)
                 Debug.LogError("No MainCamera component found");
+            
+            _player  = GetComponent<Player>();
+            if (_player == null)
+                Debug.LogError("No Player component found");
             
             Cursor.lockState = CursorLockMode.Locked;
 
@@ -63,9 +62,6 @@ namespace Core {
         }
 
         private void FixedUpdate() {
-            if (!controlsActive) return;
-            _currentControlSchema = _playerInput.currentControlScheme;
-            
             Move();
             Look();
         }
@@ -97,7 +93,7 @@ namespace Core {
             _characterController.Move(_velocity * Time.deltaTime);
         }
         private void Look() {
-            var sensitivity = _currentControlSchema == "Gamepad" ? joystickSensitivity : mouseSensitivity;
+            var sensitivity = _player.GetControlSchema() == GameGlobals.GAMEPAD_CONTROL_SCHEMA_TAG ? joystickSensitivity : mouseSensitivity;
 
             // Converting Vector2 values to floating values
             var pitchRotation = _rotationInputAxis.y * sensitivity * Time.deltaTime;

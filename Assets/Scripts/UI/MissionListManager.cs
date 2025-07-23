@@ -1,12 +1,10 @@
-using System;
-using UI;
 using UnityEngine;
 
-namespace SubDrone {
+namespace UI {
     public class MissionListManager : MonoBehaviour {
-        public Transform MissionListContainer;
-        public GameObject MissionButtonPrefab;
-        public MissionDetailPanel DetailPanel;
+        public Transform missionListContainer;
+        public GameObject missionButtonPrefab;
+        public MissionDetailPanel detailPanel;
         
         public MissionSO[] missions;
 
@@ -15,15 +13,15 @@ namespace SubDrone {
         }
 
         private void PopulateMissionList() {
-            foreach (MissionSO mission in missions) {
-                GameObject buttonObj = Instantiate(MissionButtonPrefab, MissionListContainer);
-                MissionButton button = buttonObj.GetComponent<MissionButton>();
+            foreach (var mission in missions) {
+                var buttonObj = Instantiate(missionButtonPrefab, missionListContainer);
+                var button = buttonObj.GetComponent<MissionButton>();
                 button.Setup(mission, this);
             }
         }
 
         public void ShowMissionDetails(MissionSO mission) {
-            DetailPanel.UpdateDetails(mission);
+            detailPanel.UpdateDetails(mission);
         }
     }
 }

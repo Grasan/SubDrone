@@ -1,9 +1,7 @@
-using UI;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-namespace SubDrone {
+namespace UI {
     public class MissionDetailPanel : MonoBehaviour {
         public Text titleText;
         public Text descriptionText;

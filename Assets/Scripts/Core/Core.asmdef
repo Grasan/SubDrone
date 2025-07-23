@@ -2,7 +2,8 @@
     "name": "Core",
     "rootNamespace": "",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:3fb7f5cbbaf7bc84ab5ad1f5e385026a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

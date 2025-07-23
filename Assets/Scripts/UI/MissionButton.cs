@@ -1,18 +1,17 @@
-using UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SubDrone {
+namespace UI {
     public class MissionButton : MonoBehaviour {
-        private Text titleText;
+        private Text _titleText;
         private MissionSO _missionData;
         private MissionListManager _listManager;
 
         public void Setup(MissionSO missionData, MissionListManager listManager) {
             _missionData = missionData;
             _listManager = listManager;
-            titleText = titleText.GetComponentInChildren<Text>();
-            titleText.text = missionData.missionTitle;
+            _titleText = GetComponentInChildren<Text>();
+            _titleText.text = missionData.missionTitle;
         }
 
         public void OnClick() {

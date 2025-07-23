@@ -5,6 +5,7 @@ namespace Core {
         protected SphereCollider _trigger;
         protected Player _player;
 
+        public string interactionTip = "Press 'E' to interact";
 
         private void Start() {
             _trigger = GetComponent<SphereCollider>();
