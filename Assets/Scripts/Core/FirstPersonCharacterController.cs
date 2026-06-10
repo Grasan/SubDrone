@@ -26,7 +26,6 @@ namespace Core {
         #endregion
 
         #region Current Axis
-        [Space]
         private Vector2 _movementInputAxis;
         private Vector3 _velocity;
         private Vector2 _rotationInputAxis;
@@ -93,7 +92,9 @@ namespace Core {
             _characterController.Move(_velocity * Time.deltaTime);
         }
         private void Look() {
-            var sensitivity = _player.GetControlSchema() == GameGlobals.GAMEPAD_CONTROL_SCHEMA_TAG ? joystickSensitivity : mouseSensitivity;
+            var sensitivity = _player.GetControlSchema() == GameGlobals.GAMEPAD_CONTROL_SCHEMA_NAME 
+                ? joystickSensitivity 
+                : mouseSensitivity;
 
             // Converting Vector2 values to floating values
             var pitchRotation = _rotationInputAxis.y * sensitivity * Time.deltaTime;
@@ -114,19 +115,22 @@ namespace Core {
             transform.Rotate(Vector3.up * yawRotation);
             _mainCamera.transform.localRotation = Quaternion.Euler(pitchRotation, 0f, 0f);
         }
+        #endregion
 
+        #region Reseting
         public void ResetPlayer(Transform resetPosition) {
             _characterController.enabled = false;
-
-            // Reseting the camera and player rotation
+            ResetCameraAndPlayerRotation(resetPosition);
+            ResetPlayerVelocityAndPosition(resetPosition);            
+            _characterController.enabled = true;
+        }
+        private void ResetCameraAndPlayerRotation(Transform resetPosition) {
             _mainCamera.transform.eulerAngles = new Vector3(resetPosition.rotation.x, 0f, 0f);
             transform.eulerAngles = new Vector3(0f, resetPosition.rotation.y, 0f);
-
-            // Reseting the velocity and position of the player
+        }
+        private void ResetPlayerVelocityAndPosition(Transform resetPosition) {
             _velocity = Vector3.zero;
             transform.position = resetPosition.position;
-
-            _characterController.enabled = true;
         }
         #endregion
 

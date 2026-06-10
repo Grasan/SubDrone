@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MissionButton.uss?fileID=7433441132597879392&amp;guid=2d838ba0ae3ff47429c13526a0021ba4&amp;type=3#MissionButton" />
+    <ui:Button text="Mission Title" name="MissionButton" style="opacity: 1; -unity-font-style: normal;" />
+</ui:UXML>

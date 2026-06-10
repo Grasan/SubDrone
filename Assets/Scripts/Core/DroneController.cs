@@ -20,11 +20,11 @@ namespace Core {
         [SerializeField] private float maxRotationSpeed;
         [Tooltip("Inverting the rotation in the Y axis")]
         [SerializeField] private bool inverted = true;
-        [Space]
+        [SerializeField] [Space]
         #endregion
         
         // Constants
-        private float COLLISION_MULTIPLIER = 0.25f;
+        private float collisionMultiplier = 0.25f;
         
         // Current speeds
         private Vector3 _currentVelocity;
@@ -95,10 +95,7 @@ namespace Core {
             var movement = transform.TransformDirection(_currentVelocity) * Time.fixedDeltaTime;
 
             if (Physics.Raycast(_rb.position, movement.normalized, out RaycastHit hit, movement.magnitude)) {
-                var collisionDamage = COLLISION_MULTIPLIER * CalcCollisionDamage();
-                Debug.Log($"Collision detected with: {hit.collider.name}");
-                TakeDamage(collisionDamage);
-                Debug.Log($"damage: {collisionDamage}");
+                var collisionDamage = collisionMultiplier * CalcCollisionDamage();
                 _currentVelocity = Vector3.zero;
             } else {
                 // Applying movement.
@@ -136,7 +133,7 @@ namespace Core {
         private float CalcCollisionDamage() {
             var speedPercentage = _currentVelocity.z / maxForwardSpeed;
 
-            return speedPercentage * COLLISION_MULTIPLIER;
+            return speedPercentage * collisionMultiplier;
         }
         private void CheckIntegrity() {
             if (droneIntegrity <= 0) {

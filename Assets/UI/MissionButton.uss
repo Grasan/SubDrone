@@ -1,0 +1,9 @@
+:root {
+}
+
+Button :hover {
+}
+
+Button :selected {
+    -unity-font-style: italic;
+}

@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Core {
     public class PauseMenu : MonoBehaviour {
-        public static bool Paused { get; private set; }
+        public bool paused;
 
         private string _controllerSchema;
         private GameObject _pauseMenuCanvas;
@@ -18,23 +19,22 @@ namespace Core {
         #region Pausing
         public void TogglePause(string controllerSchema) {
             _controllerSchema = controllerSchema;
-            if (Paused)
+            if (paused)
                 Resume();
             else
                 Pause();
         }
         private void Resume() {
-            Paused = false;
+            paused = false;
             ClosePauseMenu();
             Time.timeScale = 1f;
         }
         private void Pause() {
-            Paused = true;
+            paused = true;
             OpenPauseMenu();
             Time.timeScale = 0f;
         }
         #endregion
-
         
         // OBS: Don't use these yet. Still in production!
         public void OpenSettingsMenu() {
@@ -44,7 +44,7 @@ namespace Core {
 
         private void OpenPauseMenu() {
             _pauseMenuCanvas.SetActive(true);
-            if (_controllerSchema.Equals(GameGlobals.KEYBOARD_CONTROL_SCHEMA_TAG))
+            if (_controllerSchema.Equals(GameGlobals.KEYBOARD_CONTROL_SCHEMA_NAME))
                 Cursor.visible = true;
         }
 
