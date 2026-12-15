@@ -5,7 +5,7 @@ namespace Core {
     public class DroneController : MonoBehaviour {
         #region Stats
         [Header("Stats")]
-        [Tooltip("It's health... basicaly health.")]
+        [Tooltip("It's health... basically health.")]
         [SerializeField] private float droneIntegrity = 1.0f;
         #endregion
         #region Movement Parameters
@@ -93,17 +93,8 @@ namespace Core {
             );
 
             var movement = transform.TransformDirection(_currentVelocity) * Time.fixedDeltaTime;
-
-            if (Physics.Raycast(_rb.position, movement.normalized, out RaycastHit hit, movement.magnitude)) {
-                var collisionDamage = COLLISION_MULTIPLIER * CalcCollisionDamage();
-                Debug.Log($"Collision detected with: {hit.collider.name}");
-                TakeDamage(collisionDamage);
-                Debug.Log($"damage: {collisionDamage}");
-                _currentVelocity = Vector3.zero;
-            } else {
-                // Applying movement.
-                _rb.MovePosition(_rb.position + movement);
-            }
+            
+            _rb.MovePosition(_rb.position + movement);
         }
         private void Rotate() {
             var targetAngularVelocity = new Vector3(
@@ -128,7 +119,7 @@ namespace Core {
         }
         #endregion
 
-        #region Health Related  //ToDo: create functionality that dammages the dorne depending on speed.
+        #region Health Related  //ToDo: create functionality that damages the drone depending on speed.
         public void TakeDamage(float damage) {
             droneIntegrity -= damage;
             CheckIntegrity();
