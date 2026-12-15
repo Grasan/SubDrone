@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="Treasure.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Interactables.csproj" />
+  <Project Path="UI.csproj" />
+  <Project Path="Core.csproj" />
+</Solution>

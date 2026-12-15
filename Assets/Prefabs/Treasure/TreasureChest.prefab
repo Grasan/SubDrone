@@ -48,7 +48,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -66,6 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa6641b28e2382b42bf43be1dc326e37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactionTip: Press 'E' to interact
   treasure: {fileID: 0}
   _openCurve:
     serializedVersion: 2

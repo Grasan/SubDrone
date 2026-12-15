@@ -93,14 +93,8 @@ namespace Core {
             );
 
             var movement = transform.TransformDirection(_currentVelocity) * Time.fixedDeltaTime;
-
-            if (Physics.Raycast(_rb.position, movement.normalized, out RaycastHit hit, movement.magnitude)) {
-                var collisionDamage = collisionMultiplier * CalcCollisionDamage();
-                _currentVelocity = Vector3.zero;
-            } else {
-                // Applying movement.
-                _rb.MovePosition(_rb.position + movement);
-            }
+            
+            _rb.MovePosition(_rb.position + movement);
         }
         private void Rotate() {
             var targetAngularVelocity = new Vector3(

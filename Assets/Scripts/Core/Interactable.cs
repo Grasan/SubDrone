@@ -18,6 +18,8 @@ namespace Core {
             if (!other.CompareTag(GameGlobals.PLAYER_TAG))
                 return;
 
+            Debug.Log("Player has entered " + this.name + "Trigger");
+            
             _player = other.GetComponent<Player>();
             _player.SetInteractable(this);
         }

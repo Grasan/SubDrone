@@ -34,13 +34,7 @@ namespace Core {
         public void SetInteractable(Interactable interactable) {
             _interactable = interactable;
 
-            if (_interactable is not null) {
-                hudCanvas.SetActive(true);
-                _tipText.text = _interactable.interactionTip;
-            } else {
-                hudCanvas.SetActive(false);
-                _tipText.text = "";
-            }
+            //_tipText.text = _interactable is not null ? _interactable.interactionTip : "";
         }
 
         public void Interact(InputAction.CallbackContext ctx) {
