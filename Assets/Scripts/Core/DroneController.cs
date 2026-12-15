@@ -5,7 +5,7 @@ namespace Core {
     public class DroneController : MonoBehaviour {
         #region Stats
         [Header("Stats")]
-        [Tooltip("It's health... basicaly health.")]
+        [Tooltip("It's health... basically health.")]
         [SerializeField] private float droneIntegrity = 1.0f;
         #endregion
         #region Movement Parameters
@@ -119,7 +119,7 @@ namespace Core {
         }
         #endregion
 
-        #region Health Related  //ToDo: create functionality that dammages the dorne depending on speed.
+        #region Health Related  //ToDo: create functionality that damages the drone depending on speed.
         public void TakeDamage(float damage) {
             droneIntegrity -= damage;
             CheckIntegrity();
