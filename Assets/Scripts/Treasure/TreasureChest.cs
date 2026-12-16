@@ -20,6 +20,7 @@ namespace Treasure {
                 AudioSource.PlayClipAtPoint(treasure.obtainSound, transform.position);
             
             OpenLid();
+            NotifyInteracted();
         }
 
         /**

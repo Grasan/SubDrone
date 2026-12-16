@@ -7,6 +7,7 @@ namespace Treasure {
             _player.EarnPoints(GetPoints());
             if (treasure.obtainSound != null)
                 AudioSource.PlayClipAtPoint(treasure.obtainSound, transform.position);
+            NotifyInteracted();
             Destroy(gameObject);
         }
     }

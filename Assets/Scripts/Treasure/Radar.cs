@@ -23,17 +23,25 @@ namespace Treasure {
         private SphereCollider _trigger;
 
         private void Start() {
-            _mainCamera = FindAnyObjectByType(typeof(Camera)) as Camera;
+            _mainCamera = GetComponent<Camera>();
             if (_mainCamera == null) Debug.LogError("Radar main camera not found");
             _trigger = GetComponent<SphereCollider>();
             _trigger.radius = radarRadius;
         }
 
+        private void OnEnable() {
+            TreasureBase.TreasureInteracted += RemoveTreasure;
+        }
+
+        private void OnDisable() {
+            TreasureBase.TreasureInteracted -= RemoveTreasure;
+        }
+
         private void Update() {
             _pingTimer -= Time.deltaTime;
             if (_pingTimer <= 0) {
-                PingRadar();
                 _pingTimer = PingInterval;
+                PingRadar();
             }
             pingTimerTxt.text = _pingTimer.ToString("F0");
         }
@@ -46,8 +54,12 @@ namespace Treasure {
 
         private void OnTriggerExit(Collider other) {
             if (other.TryGetComponent<TreasureBase>(out var treasure)) {
-                _nearbyTreasure.Remove(treasure);
+                RemoveTreasure(treasure);
             }
+        }
+
+        private void RemoveTreasure(TreasureBase treasure) {
+            _nearbyTreasure.RemoveAll(nearbyTreasure => nearbyTreasure == treasure);
         }
 
         private void PingRadar() {
@@ -55,11 +67,13 @@ namespace Treasure {
             
             var radarPings = new List<TreasurePing>();  // Will be used as soon as I do the UI
 
+            _nearbyTreasure.RemoveAll(treasure => treasure == null);
+
             foreach (var treasure in _nearbyTreasure) {
                 if (!(Vector3.Distance(transform.position, treasure.transform.position) <= radarRadius)) continue;
                 
                 var inView = InFieldOfView(treasure);
-                var isVisible = CheckVisibility(treasure);  // Check if treasure is hidden behind something
+                var isVisible = inView && IsVisible(treasure);
 
                 var state = RadarState.Nearby;
                 
@@ -77,18 +91,36 @@ namespace Treasure {
         }
 
         private bool InFieldOfView(TreasureBase treasure) {
-            var vpPos = _mainCamera.WorldToViewportPoint(
-                treasure.transform.position
-            );
+            if (_mainCamera == null || treasure == null) return false;
 
-            return vpPos is { z: > 0, x: >= 0 and <= 1, y: >= 0 and <= 1 };
+            var viewportPosition = _mainCamera.WorldToViewportPoint(treasure.transform.position);
+            return viewportPosition.z >= _mainCamera.nearClipPlane &&
+                   viewportPosition.z <= _mainCamera.farClipPlane &&
+                   viewportPosition.x >= 0f && viewportPosition.x <= 1f &&
+                   viewportPosition.y >= 0f && viewportPosition.y <= 1f;
         }
 
-        private bool CheckVisibility(TreasureBase treasure) {
-            var direction = (treasure.transform.position - transform.position).normalized;
-            var distance = Vector3.Distance(transform.position, treasure.transform.position); 
-            
-            return !Physics.Raycast(transform.position, direction, distance, obstacleMask);
+        private bool IsVisible(TreasureBase treasure) {
+            if (_mainCamera == null || treasure == null) return false;
+
+            var rayOrigin = _mainCamera.transform.position;
+            var rayDirection = treasure.transform.position - rayOrigin;
+            var distance = rayDirection.magnitude;
+            if (distance <= Mathf.Epsilon) return true;
+
+            var layerMask = obstacleMask.value == 0 ? Physics.DefaultRaycastLayers : obstacleMask.value;
+            foreach (var hit in Physics.RaycastAll(rayOrigin, rayDirection / distance, distance, layerMask,
+                         QueryTriggerInteraction.Ignore)) {
+                var hitTransform = hit.collider.transform;
+                var isCameraRig = hitTransform == _mainCamera.transform ||
+                                  hitTransform.IsChildOf(_mainCamera.transform) ||
+                                  _mainCamera.transform.IsChildOf(hitTransform);
+                var isTreasure = hitTransform == treasure.transform || hitTransform.IsChildOf(treasure.transform);
+
+                if (!isCameraRig && !isTreasure) return false;
+            }
+
+            return true;
         }
 
         private void UpdateUI(List<TreasurePing> treasurePings) {
