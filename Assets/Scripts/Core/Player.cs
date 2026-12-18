@@ -18,13 +18,14 @@ namespace Core {
         
         // UI
         public GameObject hudCanvas;
-        private Text _tipText;
+        public Text tipText;
         private PauseMenu _pauseMenu;
 
         private void Start() {
             _playerInput = GetComponent<PlayerInput>();
             if (_playerInput is null)
                 Debug.LogWarning("No Player Input found!");
+            if (_playerInput == null) return;
             _controlSchema = _playerInput.currentControlScheme;
             _actionMap = _playerInput.currentActionMap;
         }
@@ -34,7 +35,12 @@ namespace Core {
         public void SetInteractable(Interactable interactable) {
             _interactable = interactable;
 
-            //_tipText.text = _interactable is not null ? _interactable.interactionTip : "";
+            tipText.enabled = _interactable != null;
+        }
+
+        public void ClearInteractable(Interactable interactable) {
+            if (_interactable == interactable)
+                SetInteractable(null);
         }
 
         public void Interact(InputAction.CallbackContext ctx) {
@@ -56,12 +62,12 @@ namespace Core {
             _pauseMenu.TogglePause(_controlSchema);
             _playerInput.SwitchCurrentActionMap(_pauseMenu.paused ? GameGlobals.ACTIONMAP_UI_TAG : _actionMap.name);
         }
-        public void StopGameEmulation(InputAction.CallbackContext ctx) {
+        /*public void StopGameEmulation(InputAction.CallbackContext ctx) {
             if (ctx.phase != InputActionPhase.Performed)
                 return;
 
             EditorApplication.ExitPlaymode();
-        }
+        }*/
         #endregion
         
 

@@ -2,14 +2,12 @@ using UnityEngine;
 
 namespace Core {
     public abstract class Interactable : MonoBehaviour {
-        protected SphereCollider _trigger;
-        protected Player _player;
-
-        public string interactionTip = "Press 'E' to interact";
-
+        protected SphereCollider Trigger;
+        protected Player Player;
+        
         private void Start() {
-            _trigger = GetComponent<SphereCollider>();
-            if (_trigger == null) 
+            Trigger = GetComponent<SphereCollider>();
+            if (Trigger == null) 
                 Debug.LogError($"Trigger not setup in {name}!");
             
         }
@@ -17,19 +15,17 @@ namespace Core {
         private void OnTriggerEnter(Collider other) {
             if (!other.CompareTag(GameGlobals.PLAYER_TAG))
                 return;
-
-            Debug.Log("Player has entered " + this.name + "Trigger");
             
-            _player = other.GetComponent<Player>();
-            _player.SetInteractable(this);
+            Player = other.GetComponent<Player>();
+            Player.SetInteractable(this);
         }
 
         private void OnTriggerExit(Collider other) {
             if (!other.CompareTag(GameGlobals.PLAYER_TAG))
                 return;
 
-            _player.SetInteractable(null);
-            _player = null;
+            Player.ClearInteractable(this);
+            Player = null;
         }
 
         public abstract void Interact();

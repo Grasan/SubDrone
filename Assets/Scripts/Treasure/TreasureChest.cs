@@ -13,14 +13,15 @@ namespace Treasure {
         }
 
         public override void Interact() {
-            Destroy(_trigger);
-            
-            _player.EarnPoints(treasure.points);
+            Player.EarnPoints(treasure.points);
             if (treasure.obtainSound != null) 
                 AudioSource.PlayClipAtPoint(treasure.obtainSound, transform.position);
             
             OpenLid();
             NotifyInteracted();
+
+            Player.ClearInteractable(this);
+            Destroy(Trigger);
         }
 
         /**
