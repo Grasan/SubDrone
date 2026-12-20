@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9986b49d65330d8498f986f5de5ac874, type: 3}
   m_Name: Statue
   m_EditorClassIdentifier: 
-  name: Golden Statue
-  treasurePrefab: {fileID: 0}
-  type: 4
+  treasureName: 
   points: 1500
-  isQuestItem: 1
-  pickupSound: {fileID: 0}
+  obtainSound: {fileID: 0}
+  prefab: {fileID: 0}
+  Type: 3

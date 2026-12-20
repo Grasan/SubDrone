@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9986b49d65330d8498f986f5de5ac874, type: 3}
   m_Name: Gobblet
   m_EditorClassIdentifier: 
-  name: Golden Gobblet
-  treasurePrefab: {fileID: 919132149155446097, guid: 409ed80d3d55388438effadcf303298f, type: 3}
-  type: 0
+  treasureName: 
   points: 10
-  isQuestItem: 0
-  pickupSound: {fileID: 0}
+  obtainSound: {fileID: 0}
+  prefab: {fileID: 1114239353118818790, guid: 876ef3cb129d5f14f9370561c6e665e4, type: 3}
+  Type: 0

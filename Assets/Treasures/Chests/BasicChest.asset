@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41f07988e42ad734fb1f21bd2206a6aa, type: 3}
   m_Name: BasicChest
   m_EditorClassIdentifier: 
-  name: Normal chest
-  treasurePrefab: {fileID: 0}
+  treasureName: 
   points: 250
-  pickupSound: {fileID: 0}
+  obtainSound: {fileID: 0}
+  prefab: {fileID: 919132149155446097, guid: fa93312920a6f2b598c9335c70dd3db6, type: 3}

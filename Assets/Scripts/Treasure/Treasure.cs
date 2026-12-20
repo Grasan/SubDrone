@@ -6,6 +6,7 @@ namespace Treasure {
         [ExecuteInEditMode]
         public T treasure;
         [SerializeField, HideInInspector] private GameObject _instantiatedPrefab;
+        protected GameObject InstantiatedPrefab => _instantiatedPrefab;
 
         #if UNITY_EDITOR
         private T _previusTreasure;
