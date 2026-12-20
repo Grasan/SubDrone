@@ -5,7 +5,7 @@ namespace Treasure {
     public abstract class Treasure<T> : TreasureBase where T : BaseTreasureScriptableObject {
         [ExecuteInEditMode]
         public T treasure;
-        private GameObject _instantiatedPrefab;
+        [SerializeField, HideInInspector] private GameObject _instantiatedPrefab;
 
         #if UNITY_EDITOR
         private T _previusTreasure;
@@ -27,18 +27,35 @@ namespace Treasure {
         #endif
 
         private void SetupTreasure() {
-            if (_instantiatedPrefab != null) {
-                if (Application.isPlaying) Destroy(_instantiatedPrefab);
-                else DestroyImmediate(_instantiatedPrefab);
+            var prefab = treasure != null ? treasure.prefab : null;
+            var instanceName = prefab != null ? prefab.name + "(Clone)" : null;
 
+            if (_instantiatedPrefab != null && _instantiatedPrefab.name != instanceName) {
+                DestroyPrefab(_instantiatedPrefab);
                 _instantiatedPrefab = null;
             }
 
-            if (treasure == null || treasure.prefab == null) return;
-            _instantiatedPrefab = Instantiate(treasure.prefab, transform);
+            if (prefab == null) return;
+
+            for (var i = transform.childCount - 1; i >= 0; i--) {
+                var child = transform.GetChild(i).gameObject;
+                if (child.name != instanceName || child == _instantiatedPrefab) continue;
+
+                if (_instantiatedPrefab == null) _instantiatedPrefab = child;
+                else DestroyPrefab(child);
+            }
+
+            if (_instantiatedPrefab != null) return;
+
+            _instantiatedPrefab = Instantiate(prefab, transform);
             _instantiatedPrefab.transform.localPosition = Vector3.zero;
             _instantiatedPrefab.transform.localRotation = Quaternion.identity;
             _instantiatedPrefab.transform.localScale = Vector3.one;
+        }
+
+        private void DestroyPrefab(GameObject prefab) {
+            if (Application.isPlaying) Destroy(prefab);
+            else DestroyImmediate(prefab);
         }
 
         public override int GetPoints() {
