@@ -19,13 +19,23 @@ namespace Core {
         // UI
         public GameObject hudCanvas;
         public Text tipText;
+        public Text scoreText;
+        public Text chestsText;
         private PauseMenu _pauseMenu;
+        
+        // Chests
+        private int chestsInScene;
+        private int collectedChests = 0;
 
         private void Start() {
             _playerInput = GetComponent<PlayerInput>();
             if (_playerInput is null)
                 Debug.LogWarning("No Player Input found!");
             if (_playerInput == null) return;
+            
+            chestsInScene = GameObject.FindGameObjectsWithTag("TreasureChest").Length;
+            chestsText.text = $"{chestsInScene} / {collectedChests}";
+            
             _controlSchema = _playerInput.currentControlScheme;
             _actionMap = _playerInput.currentActionMap;
         }
@@ -74,9 +84,15 @@ namespace Core {
         #region Points
         public void EarnPoints(int points) {
             _points += points;
+            scoreText.text = _points.ToString();
         }
         public void SpendPoints(int points) {
             _points -= points;
+        }
+
+        public void UpdateChestCounter() {
+            collectedChests++;
+            chestsText.text = $"{chestsInScene} / {collectedChests}";
         }
         #endregion
         

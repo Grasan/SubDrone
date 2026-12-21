@@ -41,6 +41,7 @@ namespace Treasure {
 
         public override void Interact() {
             Player.EarnPoints(treasure.points);
+            Player.UpdateChestCounter();
             if (treasure.obtainSound != null) 
                 AudioSource.PlayClipAtPoint(treasure.obtainSound, transform.position);
             

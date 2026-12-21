@@ -124,7 +124,7 @@ namespace Treasure {
         }
 
         private void UpdateUI(List<TreasurePing> treasurePings) {
-            int nearby = 0, inView = 0,  visible = 0;
+            int nearby = 0, inView = 0, visible = 0;
             
             foreach (var ping in treasurePings) {
                 switch (ping.radarState) {

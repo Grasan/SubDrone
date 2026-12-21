@@ -7,6 +7,8 @@ TagManager:
   - PauseMenu
   - HUD
   - Radar
+  - TreasurePiece
+  - TreasureChest
   layers:
   - Default
   - TransparentFX
